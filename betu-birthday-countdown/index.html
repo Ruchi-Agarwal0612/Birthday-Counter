@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="container">
+    <div class="card">
+      <div class="badge" id="status-badge">Counting Down</div>
+      <h1 class="title">Birthday counter</h1>
+      <p class="subtitle" id="subtitle-text">Countdown starts in:</p>
+
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="time-box">
+          <span class="number" id="days">00</span>
+          <span class="label">Days</span>
+        </div>
+        <div class="time-box">
+          <span class="number" id="hours">00</span>
+          <span class="label">Hours</span>
+        </div>
+        <div class="time-box">
+          <span class="number" id="minutes">00</span>
+          <span class="label">Minutes</span>
+        </div>
+        <div class="time-box">
+          <span class="number" id="seconds">00</span>
+          <span class="label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="celebration-message hidden" id="celebration-message">
+        <h2>Happy Birthday</h2>
+        <p>Wishing you a day filled with joy, laughter, and unforgettable memories.</p>
+      </div>
+
+      <div class="controls">
+        <label for="target-input" class="control-label">Target Date &amp; Time:</label>
+        <div class="input-group">
+          <input type="datetime-local" id="target-input" step="1" />
+          <button id="update-btn" type="button">Set</button>
+          <button id="reset-btn" type="button" class="secondary">Reset</button>
+        </div>
+        <p class="target-display" id="target-display"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

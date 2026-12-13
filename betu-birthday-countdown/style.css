@@ -1,0 +1,238 @@
+:root {
+  --bg-1: #ff9a9e;
+  --bg-2: #fecfef;
+  --bg-3: #f6d365;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --text-primary: #2d1e2f;
+  --text-secondary: #5c4b5e;
+  --accent: #ff4d6d;
+  --accent-hover: #e03e5c;
+  --box-bg: #ffffff;
+  --shadow: 0 20px 50px rgba(45, 30, 47, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 12s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.container {
+  width: 100%;
+  max-width: 680px;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 28px;
+  padding: 2.75rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 77, 109, 0.12);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.time-box {
+  background: var(--box-bg);
+  border-radius: 20px;
+  padding: 1.35rem 0.75rem;
+  box-shadow: 0 10px 25px rgba(45, 30, 47, 0.06);
+  border: 1px solid rgba(255, 77, 109, 0.1);
+  transition: transform 0.25s ease;
+}
+
+.time-box:hover {
+  transform: translateY(-4px);
+}
+
+.number {
+  display: block;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 2.85rem);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.celebration-message {
+  background: linear-gradient(135deg, #fff0f3, #fff8e7);
+  border: 2px dashed var(--accent);
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.celebration-message h2 {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--accent);
+  font-size: 1.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.celebration-message p {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.controls {
+  border-top: 1px solid rgba(45, 30, 47, 0.08);
+  padding-top: 1.5rem;
+}
+
+.control-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.6rem;
+}
+
+.input-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+input[type="datetime-local"] {
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(45, 30, 47, 0.2);
+  background: #fff;
+  color: var(--text-primary);
+  outline: none;
+}
+
+input[type="datetime-local"]:focus {
+  border-color: var(--accent);
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.55rem 1.15rem;
+  border-radius: 12px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button.secondary {
+  background: rgba(45, 30, 47, 0.08);
+  color: var(--text-primary);
+}
+
+button.secondary:hover {
+  background: rgba(45, 30, 47, 0.15);
+}
+
+.target-display {
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 2rem 1.25rem;
+  }
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
