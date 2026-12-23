@@ -1,4 +1,4 @@
-// Original target date from your script
+// Default target date
 const DEFAULT_TARGET_STR = "2026-11-06T10:12:56";
 let target = new Date(DEFAULT_TARGET_STR);
 
@@ -58,7 +58,7 @@ function updateCountdown() {
 
   celebrationEl.classList.add("hidden");
   statusBadgeEl.textContent = "Counting Down";
-  subtitleEl.textContent = "Betu's Birthday countdown starts in:";
+  subtitleEl.textContent = "Time left until the celebration:";
 
   const Days = Math.floor(s / (1000 * 60 * 60 * 24));
   const Hours = Math.floor((s / (1000 * 60 * 60)) % 24);
